@@ -1,0 +1,38 @@
+// Created by CsCodeway
+(async () => {
+  console.log("Searching for unread threads...");
+
+  // Find all unread thread rows using the blue dot class you provided earlier
+  const unreadDots = document.querySelectorAll('.sEVO6c');
+
+  if (unreadDots.length === 0) {
+    console.log("No unread threads found. Scroll the list and run again.");
+    return;
+  }
+
+  console.log(`Found ${unreadDots.length} unread items.`);
+
+  for (let i = 0; i < unreadDots.length; i++) {
+    const dot = unreadDots[i];
+
+    // Find the row for this unread thread
+    const row = dot.closest('[role="listitem"], div[role="button"], div');
+
+    if (!row) continue;
+
+    // Inside each row, find the "Mark as read" button
+    const markReadBtn = row.querySelector('button[data-item="mark-thread-as-read"]');
+
+    if (markReadBtn) {
+      markReadBtn.click();
+      console.log(`Marked ${i + 1}/${unreadDots.length} as read`);
+    } else {
+      console.log(`Could not find Mark-as-read button for item ${i + 1}`);
+    }
+
+    // small delay so UI has time to update
+    await new Promise(r => setTimeout(r, 300));
+  }
+
+  console.log("Done! All unread items were marked as read.");
+})();
